@@ -416,8 +416,17 @@
         lat: 35.0170,
         lng: 135.6713,
         area: "嵐山",
-        note: "由天龍寺北門走出即達竹林隧道，順遊黑木鳥居的野宮神社祈求新年好運，再往渡月橋前進不走回頭路",
+        note: "由天龍寺北門走出即達竹林隧道，順遊黑木鳥居的野宮神社祈求新年好運，再往御髪神社與渡月橋前進不走回頭路",
         gmap: "https://www.google.com/maps/search/?api=1&query=Arashiyama+Bamboo+Grove"
+      },
+      mikamiShrine: {
+        name: "御髪神社（日本唯一美髮神社）",
+        en: "Mikami Shrine",
+        lat: 35.0177,
+        lng: 135.6698,
+        area: "嵐山",
+        note: "緊鄰小倉池與トロッコ嵐山站，日本唯一祭祀「頭髮」與理容美髮祖神之神社！社務所約 10:00–15:00 開放，可求取精緻梳子御守與獻髮祈福",
+        gmap: "https://www.google.com/maps/search/?api=1&query=Mikami+Shrine+Kyoto+Arashiyama"
       },
       togetsukyo: {
         name: "渡月橋・嵐山大街午餐",
@@ -531,6 +540,24 @@
         area: "大須",
         note: "地鐵鶴舞線「大須觀音站」；參拜大須觀音後逛 400 年歷史商店街，炸雞、鯛魚燒、古著雜貨雲集",
         gmap: "https://www.google.com/maps/search/?api=1&query=Osu+Kannon+Nagoya"
+      },
+      banshoji: {
+        name: "萬松寺（織田家菩提寺）",
+        en: "Bansho-ji Temple",
+        lat: 35.1591,
+        lng: 136.9047,
+        area: "大須",
+        note: "織田信長之父信秀於 1540 年建立的織田家菩提寺，位於大須商店街中心！整點有織田信長「機關人偶」表演，境內還有震撼的白龍裝置與御朱印（參拜 09:00–20:00，授與所約至 17:00–18:00）",
+        gmap: "https://www.google.com/maps/search/?api=1&query=Banshoji+Temple+Nagoya+Osu"
+      },
+      miwaShrine: {
+        name: "大須三輪神社（兔子神社）",
+        en: "Miwa Shrine",
+        lat: 35.1609,
+        lng: 136.9056,
+        area: "大須",
+        note: "名古屋超人氣「兔子神社」！境內滿是可愛兔子裝飾與「幸せのなでうさぎ」（撫摸幸福兔），也是著名的緣結與「推し活」祈願聖地；社務所・御朱印受付 09:00–17:00",
+        gmap: "https://www.google.com/maps/search/?api=1&query=Miwa+Shrine+Nagoya+Osu"
       },
       hisayaOdori: {
         name: "久屋大通公園・中部電力 MIRAI TOWER",
@@ -715,21 +742,21 @@
         tabLabel: "Day 2",
         dateLabel: "1/1（五）",
         title: "嵐山 ➔ 龍安寺 ➔ 金閣寺",
-        subtitle: "元旦清晨天龍寺（北門接竹林小徑）➔ 野宮神社與渡月橋午餐 ➔ 嵐電前往龍安寺枯山水 ➔ 午後金色閃耀金閣寺",
+        subtitle: "元旦清晨天龍寺（北門接竹林小徑）➔ 野宮神社與御髪神社 ➔ 渡月橋午餐 ➔ 嵐電前往龍安寺枯山水 ➔ 午後金色閃耀金閣寺",
         city: "京都西北",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Saga-Arashiyama+Station&destination=Kinkaku-ji+Kyoto&waypoints=Tenryu-ji+Temple+Kyoto|Arashiyama+Bamboo+Grove|Togetsukyo+Bridge+Kyoto|Ryoan-ji+Temple+Kyoto&travelmode=transit",
-        stops: ["kyotoHotel", "arashiyamaSta", "tenryuji", "bambooForest", "togetsukyo", "ryoanji", "kinkakuji"],
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Saga-Arashiyama+Station&destination=Kinkaku-ji+Kyoto&waypoints=Tenryu-ji+Temple+Kyoto|Arashiyama+Bamboo+Grove|Mikami+Shrine+Kyoto|Togetsukyo+Bridge+Kyoto|Ryoan-ji+Temple+Kyoto&travelmode=transit",
+        stops: ["kyotoHotel", "arashiyamaSta", "tenryuji", "bambooForest", "mikamiShrine", "togetsukyo", "ryoanji", "kinkakuji"],
         detailMap: {
-          title: "局部放大：嵐山（天龍寺 ➔ 北門接竹林 ➔ 渡月橋）不回頭動線",
-          keys: ["arashiyamaSta", "tenryuji", "bambooForest", "togetsukyo"],
-          centerLat: 35.0160,
-          centerLng: 135.6762,
-          spanLat: 0.012,
-          spanLng: 0.018
+          title: "局部放大：嵐山（天龍寺 ➔ 竹林 ➔ 御髪神社 ➔ 渡月橋）不回頭動線",
+          keys: ["arashiyamaSta", "tenryuji", "bambooForest", "mikamiShrine", "togetsukyo"],
+          centerLat: 35.0162,
+          centerLng: 135.6755,
+          spanLat: 0.013,
+          spanLng: 0.020
         },
         overviewMap: {
           title: "廣域路線：京都車站飯店 ➔ 嵐山 ➔ 龍安寺 ➔ 金閣寺",
-          keys: ["kyotoHotel", "arashiyamaSta", "togetsukyo", "ryoanji", "kinkakuji"],
+          keys: ["kyotoHotel", "arashiyamaSta", "mikamiShrine", "togetsukyo", "ryoanji", "kinkakuji"],
           centerLat: 35.012,
           centerLng: 135.716,
           spanLat: 0.068,
@@ -737,6 +764,7 @@
         },
         warns: [
           "1/1 元旦為日本新年第一天，京都市區部分個人小店與百貨休館，但嵐山主要寺社、龍安寺、金閣寺及大型餐飲街均正常開放。",
+          "御髪神社位於竹林小徑西端（小倉池畔、トロッコ嵐山站旁），社務所授與御守與御朱印時間約為 10:00–15:00，安排於 10:15 抵達剛好開門。",
           "從嵐山前往龍安寺搭乘「嵐電（京福電鐵）」最順暢：嵐山站 → 帷子之辻站轉北野線 → 龍安寺站，沿途充滿懷舊路面電車風情。",
           "金閣寺最後入場時間通常為 17:00，建議 15:30 前抵達，才能拍到夕陽斜照金箔倒映鏡湖池的絕美畫面。"
         ],
@@ -746,7 +774,8 @@
         timeline: [
           { time: "08:15", title: "京都車站出發前往嵐山", desc: "搭乘 JR 嵯峨野線（山陰本線）普通或快速列車，約 17 分鐘直達嵯峨嵐山站。", point: "arashiyamaSta", transit: "出站往渡月橋方向步行約 8 分鐘先抵天龍寺正門" },
           { time: "08:45", title: "天龍寺（曹源池庭園）", desc: "正門進入參觀夢窗疏石設計的借景庭園，逛完直接從「天龍寺北門」穿出接竹林小徑，動線最順不走回頭路。", point: "tenryuji", transit: "從天龍寺北門穿出即達竹林小徑" },
-          { time: "09:50", title: "嵐山竹林小徑・野宮神社", desc: "漫步高聳翠綠竹林隧道，順道參拜黑木鳥居的野宮神社祈求新年良緣與好運。", point: "bambooForest", transit: "沿竹林步道往南步行約 6 分鐘至渡月橋" },
+          { time: "09:50", title: "嵐山竹林小徑・野宮神社", desc: "漫步高聳翠綠竹林隧道，順道參拜黑木鳥居的野宮神社祈求新年良緣與好運。", point: "bambooForest", transit: "沿竹林小徑往西步行約 4 分鐘至小倉池畔（トロッコ嵐山站旁）" },
+          { time: "10:15", title: "御髪神社（日本唯一美髮神社）", desc: "參拜日本唯一祭祀「頭髮」與理容美髮祖神的神社，祈求秀髮健康與心願成就，可求取精緻梳子御守與御朱印。", point: "mikamiShrine", transit: "沿竹林南側步道往南步行約 8–10 分鐘至渡月橋" },
           { time: "11:15", title: "渡月橋賞景・嵐山大街午餐", desc: "走過橫跨桂川的渡月橋，於嵐山大街享用湯豆腐定食、蕎麥麵或熱騰騰抹茶拿鐵。", point: "togetsukyo", transit: "嵐電嵐山站搭車（經帷子之辻轉車，約 22 分）至龍安寺站" },
           { time: "13:45", title: "龍安寺（枯山水石庭）", desc: "靜坐方丈緣側欣賞世界聞名的 15 石枯山水庭園，細看「吾唯知足」錢形蹲踞。", point: "ryoanji", transit: "沿衣掛之路步行約 18 分鐘（或搭市巴士 59 號 2 站）" },
           { time: "15:15", title: "金閣寺（鹿苑寺）", desc: "欣賞金箔舍利殿倒映在鏡湖池的經典絕景，領取新年開運御守。", point: "kinkakuji", transit: "搭市巴士 205 號（約 40 分）或地鐵北大路轉烏丸線回京都站" },
@@ -800,21 +829,21 @@
         tabLabel: "Day 4",
         dateLabel: "1/3（日）",
         title: "熱田神宮 ➔ 大須 ➔ 榮",
-        subtitle: "熱田神宮新年初詣 ➔ 蓬萊軒鰻魚飯三吃 ➔ 大須觀音與商店街邊走邊吃 ➔ 榮商圈・中部電力 MIRAI TOWER 與綠洲 21 夜景",
+        subtitle: "熱田神宮新年初詣 ➔ 蓬萊軒鰻魚飯三吃 ➔ 大須觀音・萬松寺・三輪神社（兔子神社）➔ 榮商圈・中部電力 MIRAI TOWER 與綠洲 21 夜景",
         city: "名古屋市區",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Hotel+JAL+City+Nagoya+Nishiki&destination=Oasis+21+Nagoya&waypoints=Atsuta+Jingu+Nagoya|Atsuta+Horaiken+Jingu|Osu+Kannon+Nagoya|Chubu+Electric+Power+MIRAI+TOWER&travelmode=transit",
-        stops: ["nagoyaHotel", "atsutaJingu", "houraiken", "osuKannon", "hisayaOdori", "oasis21"],
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Hotel+JAL+City+Nagoya+Nishiki&destination=Oasis+21+Nagoya&waypoints=Atsuta+Jingu+Nagoya|Atsuta+Horaiken+Jingu|Osu+Kannon+Nagoya|Banshoji+Temple+Nagoya|Miwa+Shrine+Nagoya|Chubu+Electric+Power+MIRAI+TOWER&travelmode=transit",
+        stops: ["nagoyaHotel", "atsutaJingu", "houraiken", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
         detailMap: {
-          title: "局部放大：飯店（伏見）～ 大須觀音 ～ 榮（MIRAI TOWER・綠洲 21）",
-          keys: ["nagoyaHotel", "osuKannon", "hisayaOdori", "oasis21"],
-          centerLat: 35.166,
+          title: "局部放大：飯店 ～ 大須（大須觀音・萬松寺・三輪神社）～ 榮",
+          keys: ["nagoyaHotel", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
+          centerLat: 35.1655,
           centerLng: 136.902,
-          spanLat: 0.022,
+          spanLat: 0.024,
           spanLng: 0.026
         },
         overviewMap: {
           title: "廣域路線：錦日航飯店 ➔ 熱田神宮（南）➔ 大須 ➔ 榮（北）",
-          keys: ["nagoyaHotel", "atsutaJingu", "houraiken", "osuKannon", "hisayaOdori", "oasis21"],
+          keys: ["nagoyaHotel", "atsutaJingu", "houraiken", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
           centerLat: 35.152,
           centerLng: 136.901,
           spanLat: 0.062,
@@ -822,16 +851,19 @@
         },
         warns: [
           "1/3 仍為日本新年三賀日（正月三が日），熱田神宮初詣參拜人潮非常多，名鐵「神宮前站」與地鐵「熱田神宮西站」皆可抵達。",
-          "「あつた蓬萊軒 神宮店」在新年期間排隊極為熱門，強烈建議 09:45–10:15 一到先去門口登記午餐候位時間，再去參拜熱田神宮。"
+          "「あつた蓬萊軒 神宮店」在新年期間排隊極為熱門，強烈建議 09:45–10:15 一到先去門口登記午餐候位時間，再去參拜熱田神宮。",
+          "大須「三輪神社」社務所與御朱印受理至 17:00、「萬松寺」授與所約至 17:00–18:00；建議 15:30 前完成兩處參拜，萬松寺整點（如 14:00、15:00）還可欣賞織田信長機關人偶演出。"
         ],
         todos: [
-          { id: "d4-t1", text: "準備零錢（5 日圓、100 日圓硬幣）方便熱田神宮與大須觀音初詣賽錢與抽籤" }
+          { id: "d4-t1", text: "準備零錢（5 日圓、100 日圓硬幣）方便熱田神宮與大須觀音、三輪神社初詣賽錢與抽籤" }
         ],
         timeline: [
           { time: "09:10", title: "從名古屋錦日航都市飯店出發前往熱田", desc: "步行約 7 分鐘至地鐵「伏見站」，搭東山線 1 站至名站轉名鐵名古屋本線（6 分鐘）至「神宮前站」。", point: "nagoyaHotel", transit: "地鐵伏見站 → 名站轉名鐵（6 分）→ 神宮前站" },
           { time: "09:45", title: "熱田神宮初詣參拜（先抽蓬萊軒號碼牌）", desc: "先步行 3 分至蓬萊軒神宮店登記午餐時段，再漫步千年楠木林蔭參道參拜草薙神劍。", point: "atsutaJingu", transit: "步行約 3 分鐘" },
           { time: "11:30", title: "あつた蓬萊軒 神宮店（鰻魚飯三吃）", desc: "品嚐炭火直烤備長炭鰻魚飯（ひつまぶし）：原味、加蔥花芥末海苔、高湯茶泡飯三種吃法。", point: "houraiken", transit: "地鐵名城線至上前津站轉鶴舞線至大須觀音站（約 15 分）" },
-          { time: "13:30", title: "大須觀音參拜・大須商店街逛街", desc: "參拜大須觀音後，穿梭於熱鬧的拱廊商店街，品嚐李桑台灣炸雞、包包亭生煎包，逛古著與扭蛋店。", point: "osuKannon", transit: "沿商店街向北步行至矢場町／榮商圈（約 15–20 分）" },
+          { time: "13:30", title: "大須觀音參拜・大須商店街逛街", desc: "參拜大須觀音後，穿梭於熱鬧的拱廊商店街，品嚐李桑台灣炸雞、包包亭生煎包，逛古著與扭蛋店。", point: "osuKannon", transit: "沿大須商店街（萬松寺通）向東邊走邊吃約 7 分鐘" },
+          { time: "14:30", title: "萬松寺（織田家菩提寺・信長機關人偶）", desc: "走訪與織田信長淵源深厚的 480 年古剎！欣賞融合現代建築與白龍裝置的境內景觀，若逢 15:00 整點可觀賞織田信長機關人偶表演。", point: "banshoji", transit: "出寺往東北方巷弄步行約 2–3 分鐘" },
+          { time: "15:10", title: "大須三輪神社（兔子神社）", desc: "參拜大須巷弄內的超人氣結緣兔子神社！別忘了撫摸「幸せのなでうさぎ（幸福兔）」祈福，並挑選可愛兔子御守或限定御朱印。", point: "miwaShrine", transit: "沿大津通／久屋大通向北步行約 15 分鐘（或從矢場町站搭地鐵 1 站至榮站）" },
           { time: "16:30", title: "久屋大通公園・中部電力 MIRAI TOWER", desc: "在綠意盎然的久屋大通公園喝杯咖啡休憩，等待黃昏時分電視塔亮燈與水盤倒影。", point: "hisayaOdori", transit: "過馬路即達（步行 2 分鐘）" },
           { time: "18:00", title: "綠洲 21（Oasis 21）夜景與榮商圈晚餐", desc: "登上水之宇宙船玻璃屋頂拍攝電視塔全景，晚餐可於榮商圈享用，結束後步行約 12–15 分鐘或搭地鐵 1 站至伏見站輕鬆走回飯店。", point: "oasis21", transit: "步行約 12–15 分鐘（或地鐵榮站 → 伏見站 1 站）返回飯店" }
         ]
