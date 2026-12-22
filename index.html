@@ -400,15 +400,24 @@
         gmap: "https://www.google.com/maps/search/?api=1&query=Yasaka+Shrine+Kyoto"
       },
 
-      // Day 2 京都西北（嵐山～龍安寺～金閣寺）
+      // Day 2 京都西北（嵐山和服體驗～金閣寺）
       arashiyamaSta: {
         name: "JR 嵯峨嵐山站 / 嵐電嵐山",
         en: "Saga-Arashiyama Station",
         lat: 35.0185,
         lng: 135.6815,
         area: "嵐山",
-        note: "從京都站搭 JR 嵯峨野線約 17 分鐘直達，出站往渡月橋方向步行約 8 分鐘先抵天龍寺正門",
+        note: "從京都站搭 JR 嵯峨野線約 17 分鐘直達，出站步行前往嵐山大街和服店報到",
         gmap: "https://www.google.com/maps/search/?api=1&query=Saga-Arashiyama+Station"
+      },
+      kimonoArashiyama: {
+        name: "嵐山和服體驗（09:40 預約）",
+        en: "Arashiyama Kimono Rental",
+        lat: 35.0153,
+        lng: 135.6775,
+        area: "嵐山",
+        note: "09:40 報到著裝＋編髮（約 45–50 分），預計 10:30 出發拍照；建議約 14:00 歸還和服換回便服，再輕鬆前往金閣寺",
+        gmap: "https://www.google.com/maps/search/?api=1&query=Arashiyama+Kimono+Rental"
       },
       tenryuji: {
         name: "天龍寺（曹源池庭園）",
@@ -760,45 +769,45 @@
         id: "day2",
         tabLabel: "Day 2",
         dateLabel: "1/1（五）",
-        title: "嵐山 ➔ 龍安寺 ➔ 金閣寺",
-        subtitle: "元旦清晨天龍寺（北門接竹林小徑）➔ 野宮神社與御髪神社 ➔ 渡月橋午餐 ➔ 嵐電前往龍安寺枯山水 ➔ 午後金色閃耀金閣寺",
+        title: "嵐山和服體驗 ➔ 金閣寺",
+        subtitle: "睡飽出發！09:40 嵐山和服體驗 ➔ 竹林小徑・野宮神社・御髪神社 ➔ 天龍寺與渡月橋午餐 ➔ 午後金色閃耀金閣寺",
         city: "京都西北",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Saga-Arashiyama+Station&destination=Kinkaku-ji+Kyoto&waypoints=Tenryu-ji+Temple+Kyoto|Arashiyama+Bamboo+Grove|Mikami+Shrine+Kyoto|Togetsukyo+Bridge+Kyoto|Ryoan-ji+Temple+Kyoto&travelmode=transit",
-        stops: ["kyotoHotel", "arashiyamaSta", "tenryuji", "bambooForest", "mikamiShrine", "togetsukyo", "ryoanji", "kinkakuji"],
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Saga-Arashiyama+Station&destination=Kinkaku-ji+Kyoto&waypoints=Arashiyama+Bamboo+Grove|Mikami+Shrine+Kyoto|Tenryu-ji+Temple+Kyoto|Togetsukyo+Bridge+Kyoto&travelmode=transit",
+        stops: ["kyotoHotel", "arashiyamaSta", "kimonoArashiyama", "bambooForest", "mikamiShrine", "tenryuji", "togetsukyo", "kinkakuji"],
         detailMap: {
-          title: "局部放大：嵐山（天龍寺 ➔ 竹林 ➔ 御髪神社 ➔ 渡月橋）不回頭動線",
-          keys: ["arashiyamaSta", "tenryuji", "bambooForest", "mikamiShrine", "togetsukyo"],
+          title: "局部放大：嵐山（和服體驗 ➔ 竹林・御髪神社 ➔ 天龍寺 ➔ 渡月橋）",
+          keys: ["arashiyamaSta", "kimonoArashiyama", "bambooForest", "mikamiShrine", "tenryuji", "togetsukyo"],
           centerLat: 35.0162,
           centerLng: 135.6755,
           spanLat: 0.013,
           spanLng: 0.020
         },
         overviewMap: {
-          title: "廣域路線：京都車站飯店 ➔ 嵐山 ➔ 龍安寺 ➔ 金閣寺",
-          keys: ["kyotoHotel", "arashiyamaSta", "mikamiShrine", "togetsukyo", "ryoanji", "kinkakuji"],
+          title: "廣域路線：京都車站飯店 ➔ 嵐山（和服體驗）➔ 金閣寺",
+          keys: ["kyotoHotel", "arashiyamaSta", "kimonoArashiyama", "mikamiShrine", "togetsukyo", "kinkakuji"],
           centerLat: 35.012,
           centerLng: 135.716,
           spanLat: 0.068,
           spanLng: 0.105
         },
         warns: [
-          "1/1 元旦為日本新年第一天，京都市區部分個人小店與百貨休館，但嵐山主要寺社、龍安寺、金閣寺及大型餐飲街均正常開放。",
-          "御髪神社位於竹林小徑西端（小倉池畔、トロッコ嵐山站旁），社務所授與御守與御朱印時間約為 10:00–15:00，安排於 10:15 抵達剛好開門。",
-          "從嵐山前往龍安寺搭乘「嵐電（京福電鐵）」最順暢：嵐山站 → 帷子之辻站轉北野線 → 龍安寺站，沿途充滿懷舊路面電車風情。",
-          "金閣寺最後入場時間通常為 17:00，建議 15:30 前抵達，才能拍到夕陽斜照金箔倒映鏡湖池的絕美畫面。"
+          "前晚跨年較晚睡，1/1 改為 09:00 睡飽再從京都車站出發！09:40 嵐山和服體驗著裝＋造型約 45–50 分鐘，10:30 出發拍照時間十分充裕。",
+          "御髪神社位於竹林小徑西端（小倉池畔、トロッコ嵐山站旁），社務所授與御守與御朱印時間約為 10:00–15:00。",
+          "金閣寺全年開門至 17:00（元旦日落約 16:50），建議 14:00 左右歸還和服後出發（搭嵐電至北野白梅町站轉市巴士，或直接搭計程車約 25 分鐘），15:15 前抵達可拍到最美的斜陽金閣倒影。"
         ],
         todos: [
+          { id: "d2-t2", text: "預約 1/1（五）09:40 嵐山和服體驗（並確認下午歸還時間）" },
           { id: "d2-t1", text: "確認元旦當日京都車站周邊營業餐廳（如拉麵小路、Porta 美食街）" }
         ],
         timeline: [
-          { time: "08:15", title: "京都車站出發前往嵐山", desc: "搭乘 JR 嵯峨野線（山陰本線）普通或快速列車，約 17 分鐘直達嵯峨嵐山站。", point: "arashiyamaSta", transit: "出站往渡月橋方向步行約 8 分鐘先抵天龍寺正門" },
-          { time: "08:45", title: "天龍寺（曹源池庭園）", desc: "正門進入參觀夢窗疏石設計的借景庭園，逛完直接從「天龍寺北門」穿出接竹林小徑，動線最順不走回頭路。", point: "tenryuji", transit: "從天龍寺北門穿出即達竹林小徑" },
-          { time: "09:50", title: "嵐山竹林小徑・野宮神社", desc: "漫步高聳翠綠竹林隧道，順道參拜黑木鳥居的野宮神社祈求新年良緣與好運。", point: "bambooForest", transit: "沿竹林小徑往西步行約 4 分鐘至小倉池畔（トロッコ嵐山站旁）" },
-          { time: "10:15", title: "御髪神社（日本唯一美髮神社）", desc: "參拜日本唯一祭祀「頭髮」與理容美髮祖神的神社，祈求秀髮健康與心願成就，可求取精緻梳子御守與御朱印。", point: "mikamiShrine", transit: "沿竹林南側步道往南步行約 8–10 分鐘至渡月橋" },
-          { time: "11:15", title: "渡月橋賞景・嵐山大街午餐", desc: "走過橫跨桂川的渡月橋，於嵐山大街享用湯豆腐定食、蕎麥麵或熱騰騰抹茶拿鐵。", point: "togetsukyo", transit: "嵐電嵐山站搭車（經帷子之辻轉車，約 22 分）至龍安寺站" },
-          { time: "13:45", title: "龍安寺（枯山水石庭）", desc: "靜坐方丈緣側欣賞世界聞名的 15 石枯山水庭園，細看「吾唯知足」錢形蹲踞。", point: "ryoanji", transit: "沿衣掛之路步行約 18 分鐘（或搭市巴士 59 號 2 站）" },
-          { time: "15:15", title: "金閣寺（鹿苑寺）", desc: "欣賞金箔舍利殿倒映在鏡湖池的經典絕景，領取新年開運御守。", point: "kinkakuji", transit: "搭市巴士 205 號（約 40 分）或地鐵北大路轉烏丸線回京都站" },
-          { time: "18:00", title: "返回京都車站晚餐・採買伴手禮", desc: "於京都車站大樓拉麵小路或 Porta 享用晚餐，整理行李準備明日移動至名古屋。", point: "kyotoPorta" }
+          { time: "09:00", title: "睡飽出發！京都車站前往嵐山", desc: "跨年夜好好休息後，搭乘 JR 嵯峨野線（山陰本線）約 17 分鐘直達嵯峨嵐山站。", point: "arashiyamaSta", transit: "出站步行約 6–8 分鐘前往和服店" },
+          { time: "09:40", title: "嵐山和服體驗（著裝＋造型）", desc: "挑選喜愛的和服花色與髮型設計（約 45–50 分鐘），預計 10:30 美美出發拍照！", point: "kimonoArashiyama", transit: "步行約 8 分鐘進入竹林小徑" },
+          { time: "10:30", title: "嵐山竹林小徑・野宮神社", desc: "穿和服漫步高聳翠綠竹林隧道，參拜黑木鳥居的野宮神社祈求新年良緣與好運。", point: "bambooForest", transit: "沿竹林小徑往西步行約 4 分鐘至小倉池畔（トロッコ嵐山站旁）" },
+          { time: "11:10", title: "御髪神社（日本唯一美髮神社）", desc: "參拜日本唯一祭祀「頭髮」與理容美髮祖神的神社，祈求秀髮健康與心願成就，可求取精緻梳子御守與御朱印。", point: "mikamiShrine", transit: "沿竹林步道走回天龍寺北門（約 5 分鐘）" },
+          { time: "11:45", title: "天龍寺（曹源池庭園）", desc: "由北門進入參觀夢窗疏石設計的世界遺產借景庭園，穿和服在曹源池畔拍照極具古都韻味。", point: "tenryuji", transit: "由正門走出即抵嵐山大街與渡月橋（步行約 5 分鐘）" },
+          { time: "12:45", title: "渡月橋賞景・嵐山大街午餐", desc: "於渡月橋與嵐山大街享用湯豆腐、蕎麥麵，或外帶可樂餅、抹茶拿鐵輕鬆用餐（14:00 歸還和服換回便服）。", point: "togetsukyo", transit: "14:00 歸還和服後，搭嵐電至北野白梅町轉巴士（或直接搭計程車約 25 分）" },
+          { time: "15:15", title: "金閣寺（鹿苑寺）", desc: "趕在 17:00 閉門前抵達！欣賞午後斜陽照耀金箔舍利殿倒映鏡湖池的經典絕景，領取新年開運御守。", point: "kinkakuji", transit: "搭市巴士 205 號（約 40 分）或地鐵北大路轉烏丸線回京都站" },
+          { time: "17:30", title: "返回京都車站晚餐・採買伴手禮", desc: "於京都車站大樓拉麵小路或 Porta 享用晚餐，整理行李準備明日移動至名古屋。", point: "kyotoPorta" }
         ]
       },
       {
@@ -978,9 +987,14 @@
     // 已捨棄景點清單 DROPPED
     const DROPPED = [
       {
+        name: "龍安寺（枯山水石庭）",
+        area: "京都衣掛之路",
+        reason: "元旦前晚跨年較晚睡，1/1 改為睡飽出發並安排 09:40 嵐山和服體驗，為保持輕鬆步調並確保於 17:00 閉門前抵達金閣寺，故捨棄龍安寺。"
+      },
+      {
         name: "伏見稻荷大社（千本鳥居）",
         area: "京都伏見",
-        reason: "元旦（1/1–1/3）期間為全日本參拜人數前三名神社，單向通行極度擁擠且排隊耗時 2 小時以上，故改以嵐山＋龍安寺＋金閣寺確保順暢體驗。"
+        reason: "元旦（1/1–1/3）期間為全日本參拜人數前三名神社，單向通行極度擁擠且排隊耗時 2 小時以上，故改以嵐山和服體驗＋金閣寺確保順暢體驗。"
       },
       {
         name: "宇治（平等院・中村藤吉）",
