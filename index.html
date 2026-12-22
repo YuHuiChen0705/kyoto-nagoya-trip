@@ -514,6 +514,15 @@
       },
 
       // Day 4 熱田神宮 ➔ 大須 ➔ 榮
+      whiteHairSalon: {
+        name: "White 栄駅店（編髮預約 ✅）",
+        en: "Hair Set & Kitsuke White Sakae",
+        lat: 35.1708,
+        lng: 136.9052,
+        area: "榮",
+        note: "預約編號：BG23180708｜1/3（日）08:30。地址：名古屋市中區錦 3-17-1 第五錦ビル 5-5（榮站 1 號出口／唐吉訶德旁步行 1 分：沿大津通直走，遇 Amano 藥妝店左轉，下一個轉角大樓 5 樓）",
+        gmap: "https://www.google.com/maps/search/?api=1&query=愛知県名古屋市中区錦3-17-1"
+      },
       atsutaJingu: {
         name: "熱田神宮（新年初詣）",
         en: "Atsuta Jingu Shrine",
@@ -829,37 +838,40 @@
         tabLabel: "Day 4",
         dateLabel: "1/3（日）",
         title: "熱田神宮 ➔ 大須 ➔ 榮",
-        subtitle: "熱田神宮新年初詣 ➔ 蓬萊軒鰻魚飯三吃 ➔ 大須觀音・萬松寺・三輪神社（兔子神社）➔ 榮商圈・中部電力 MIRAI TOWER 與綠洲 21 夜景",
+        subtitle: "08:30 榮站 White 編髮 ➔ 熱田神宮新年初詣 ➔ 蓬萊軒鰻魚飯三吃 ➔ 大須觀音・萬松寺・三輪神社（兔子神社）➔ 榮商圈夜景",
         city: "名古屋市區",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Hotel+JAL+City+Nagoya+Nishiki&destination=Oasis+21+Nagoya&waypoints=Atsuta+Jingu+Nagoya|Atsuta+Horaiken+Jingu|Osu+Kannon+Nagoya|Banshoji+Temple+Nagoya|Miwa+Shrine+Nagoya|Chubu+Electric+Power+MIRAI+TOWER&travelmode=transit",
-        stops: ["nagoyaHotel", "atsutaJingu", "houraiken", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=Hotel+JAL+City+Nagoya+Nishiki&destination=Oasis+21+Nagoya&waypoints=愛知県名古屋市中区錦3-17-1|Atsuta+Jingu+Nagoya|Atsuta+Horaiken+Jingu|Osu+Kannon+Nagoya|Banshoji+Temple+Nagoya|Miwa+Shrine+Nagoya|Chubu+Electric+Power+MIRAI+TOWER&travelmode=transit",
+        stops: ["nagoyaHotel", "whiteHairSalon", "atsutaJingu", "houraiken", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
         detailMap: {
-          title: "局部放大：飯店 ～ 大須（大須觀音・萬松寺・三輪神社）～ 榮",
-          keys: ["nagoyaHotel", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
+          title: "局部放大：飯店 ～ 榮（White 編髮・MIRAI TOWER）～ 大須（觀音・萬松寺・三輪神社）",
+          keys: ["nagoyaHotel", "whiteHairSalon", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
           centerLat: 35.1655,
           centerLng: 136.902,
           spanLat: 0.024,
           spanLng: 0.026
         },
         overviewMap: {
-          title: "廣域路線：錦日航飯店 ➔ 熱田神宮（南）➔ 大須 ➔ 榮（北）",
-          keys: ["nagoyaHotel", "atsutaJingu", "houraiken", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
+          title: "廣域路線：錦日航飯店 ➔ 榮（編髮）➔ 熱田神宮（南）➔ 大須 ➔ 榮（北）",
+          keys: ["nagoyaHotel", "whiteHairSalon", "atsutaJingu", "houraiken", "osuKannon", "banshoji", "miwaShrine", "hisayaOdori", "oasis21"],
           centerLat: 35.152,
           centerLng: 136.901,
           spanLat: 0.062,
           spanLng: 0.044
         },
         warns: [
+          "08:30 編髮預約（BG23180708）位於「榮站 1 號出口（唐吉訶德旁）」步行 1 分鐘的第五錦ビル 5 樓（5-5 室），建議 08:20–08:25 抵達報到；完成後直接從榮站搭地鐵名城線直達熱田神宮西站，免回名站轉車更省時！",
           "1/3 仍為日本新年三賀日（正月三が日），熱田神宮初詣參拜人潮非常多，名鐵「神宮前站」與地鐵「熱田神宮西站」皆可抵達。",
           "「あつた蓬萊軒 神宮店」在新年期間排隊極為熱門，強烈建議 09:45–10:15 一到先去門口登記午餐候位時間，再去參拜熱田神宮。",
           "大須「三輪神社」社務所與御朱印受理至 17:00、「萬松寺」授與所約至 17:00–18:00；建議 15:30 前完成兩處參拜，萬松寺整點（如 14:00、15:00）還可欣賞織田信長機關人偶演出。"
         ],
         todos: [
+          { id: "d4-t2", text: "✅ 已預約 1/3 08:30「ヘアセット&着付け専門店 White 栄駅店」編髮（預約編號：BG23180708）" },
           { id: "d4-t1", text: "準備零錢（5 日圓、100 日圓硬幣）方便熱田神宮與大須觀音、三輪神社初詣賽錢與抽籤" }
         ],
         timeline: [
-          { time: "09:10", title: "從名古屋錦日航都市飯店出發前往熱田", desc: "步行約 7 分鐘至地鐵「伏見站」，搭東山線 1 站至名站轉名鐵名古屋本線（6 分鐘）至「神宮前站」。", point: "nagoyaHotel", transit: "地鐵伏見站 → 名站轉名鐵（6 分）→ 神宮前站" },
-          { time: "09:45", title: "熱田神宮初詣參拜（先抽蓬萊軒號碼牌）", desc: "先步行 3 分至蓬萊軒神宮店登記午餐時段，再漫步千年楠木林蔭參道參拜草薙神劍。", point: "atsutaJingu", transit: "步行約 3 分鐘" },
+          { time: "08:05", title: "從名古屋錦日航都市飯店出發前往榮站", desc: "步行約 7 分鐘至地鐵「伏見站」搭東山線 1 站至「榮站」1 號出口（或搭計程車約 5 分鐘直達）。", point: "nagoyaHotel", transit: "地鐵伏見站 → 榮站（1 站，1 分鐘），1 號出口步行 1 分" },
+          { time: "08:30", title: "ヘアセット&着付け専門店 White 栄駅店（編髮預約 ✅）", desc: "預約編號：BG23180708。於第五錦ビル 5 樓（5-5 室）進行新年初詣編髮造型，預計 09:05–09:15 完成出發。", point: "whiteHairSalon", transit: "步行 2 分至地鐵「榮站」搭名城線（左回り，13 分直達「熱田神宮西站」）" },
+          { time: "09:40", title: "熱田神宮初詣參拜（先抽蓬萊軒號碼牌）", desc: "出站先步行去蓬萊軒神宮店登記午餐時段，再漫步千年楠木林蔭參道參拜草薙神劍。", point: "atsutaJingu", transit: "步行約 3 分鐘" },
           { time: "11:30", title: "あつた蓬萊軒 神宮店（鰻魚飯三吃）", desc: "品嚐炭火直烤備長炭鰻魚飯（ひつまぶし）：原味、加蔥花芥末海苔、高湯茶泡飯三種吃法。", point: "houraiken", transit: "地鐵名城線至上前津站轉鶴舞線至大須觀音站（約 15 分）" },
           { time: "13:30", title: "大須觀音參拜・大須商店街逛街", desc: "參拜大須觀音後，穿梭於熱鬧的拱廊商店街，品嚐李桑台灣炸雞、包包亭生煎包，逛古著與扭蛋店。", point: "osuKannon", transit: "沿大須商店街（萬松寺通）向東邊走邊吃約 7 分鐘" },
           { time: "14:30", title: "萬松寺（織田家菩提寺・信長機關人偶）", desc: "走訪與織田信長淵源深厚的 480 年古剎！欣賞融合現代建築與白龍裝置的境內景觀，若逢 15:00 整點可觀賞織田信長機關人偶表演。", point: "banshoji", transit: "出寺往東北方巷弄步行約 2–3 分鐘" },
@@ -998,6 +1010,7 @@
      */
     const STORAGE_KEY = "kyoto_nagoya_trip_todos_v3";
     let todoState = {
+      "d4-t2": true, // 1/3 榮站 White 編髮已完成預約
       "d5-t1": true // 樂高樂園門票已完成購買
     };
     try {
