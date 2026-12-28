@@ -724,13 +724,13 @@
         tabLabel: "Day 1",
         dateLabel: "12/31（四）",
         title: "抵達・河原町購物跨年",
-        subtitle: "神戶機場入境 ➔ VIA INN PRIME 京都站八條口放行李 ➔ MINA Kyoto 買齊 UNIQLO＋GU（放棄清水寺）➔ 過鴨川至富之上祇園本店 19:00 和牛晚餐 ➔ 八坂神社跨年攤位・白朮祭 ➔ 回飯店休息",
+        subtitle: "神戶機場入境 ➔ VIA INN PRIME 京都站八條口放行李 ➔ MINA Kyoto 買齊 UNIQLO＋GU（放棄清水寺）➔ 提早逛完先去八坂之塔・花見小路 ➔ 富之上祇園本店 19:00 和牛晚餐 ➔ 八坂神社跨年攤位・白朮祭 ➔ 回飯店休息",
         city: "神戶 → 京都",
-        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=VIA+INN+PRIME+Kyotoeki+Hachijoguchi&destination=Yasaka+Shrine+Kyoto&waypoints=MINA+Kyoto|京都和牛すき焼きしゃぶしゃぶ+富之上+祇園本店&travelmode=walking",
-        stops: ["kyotoHotel", "minaKyoto", "tominojoGion", "yasakaShrine"],
+        routeUrl: "https://www.google.com/maps/dir/?api=1&origin=VIA+INN+PRIME+Kyotoeki+Hachijoguchi&destination=Yasaka+Shrine+Kyoto&waypoints=MINA+Kyoto|Hokan-ji+Temple+Kyoto|Hanamikoji+Street+Kyoto|京都和牛すき焼きしゃぶしゃぶ+富之上+祇園本店&travelmode=walking",
+        stops: ["kyotoHotel", "minaKyoto", "yasakaPagoda", "hanamikoji", "tominojoGion", "yasakaShrine"],
         detailMap: {
           title: "局部放大：京都車站飯店 ～ MINA Kyoto・富之上祇園本店・八坂神社動線",
-          keys: ["kyotoHotel", "minaKyoto", "tominojoGion", "yasakaShrine"],
+          keys: ["kyotoHotel", "minaKyoto", "yasakaPagoda", "hanamikoji", "tominojoGion", "yasakaShrine"],
           centerLat: 34.9965,
           centerLng: 135.7735,
           spanLat: 0.028,
@@ -745,7 +745,7 @@
           spanLng: 0.72
         },
         warns: [
-          "12/31 放棄清水寺，先去 MINA Kyoto 一次買齊 UNIQLO＋GU（19:00 關門）；特價 12/31 結束的品項優先買，18:15 準時離開過鴨川去晚餐。",
+          "12/31 放棄清水寺，先去 MINA Kyoto 一次買齊 UNIQLO＋GU（19:00 關門）；特價 12/31 結束的品項優先買。目標 16:45 前逛完，先去八坂之塔再吃飯；若逛到 18:15 才結束，就跳過五重塔、直接過鴨川經花見小路去晚餐。",
           "今年取消敲鐘排隊（知恩院採事前付費購票制、高台寺限 108 組），改為晚餐後直接至八坂神社體驗「白朮祭（をけら詣り）」（19:30–翌 05:00 持續供應火繩，吉兆繩參考價 ¥1,000）。",
           "火繩不可帶上電車或進入飯店，離開八坂神社前務必先於境內準備的水桶確實熄滅，可帶回當防火護身符。",
           "跨年夜僅京阪電車與近鐵有終夜運行（市巴士、地鐵、JR 皆無通宵），加上 23:00–翌 04:00 祇園周邊交通管制，回程搭京阪「祇園四條 → 七條」再步行 10–15 分鐘回飯店最穩妥。"
@@ -758,8 +758,9 @@
         timeline: [
           { time: "11:45", title: "抵達神戶機場（UKB）", desc: "星宇 JX1834 落地，辦理入境與提領行李（約 45–60 分鐘）。", point: "ukb", transit: "Port Liner（18 分）→ 三宮站轉 JR 新快速（52 分）" },
           { time: "14:15", title: "抵達 VIA INN PRIME 京都站八條口放行李", desc: "至已預訂的 VIA INN PRIME 京都站八條口放完行李，輕裝直衝 MINA Kyoto。", point: "kyotoHotel", transit: "地鐵烏丸線至四條站轉阪急至京都河原町站，或計程車前往 MINA Kyoto" },
-          { time: "14:30", title: "MINA Kyoto 買齊 UNIQLO＋GU（至 18:15）", desc: "放完行李直衝 MINA Kyoto，一次逛完 UNIQLO、GU 買齊清單（19:00 關門）；放棄清水寺。特價 12/31 結束的品項優先買，記得帶護照退稅。", point: "minaKyoto", transit: "18:15 離開，步行過鴨川（四條大橋）前往祇園" },
-          { time: "18:15", title: "過鴨川走到富之上 祇園本店", desc: "從 MINA Kyoto 沿四條通步行過鴨川，前往富之上 祇園本店，預留時間 19:00 前抵達晚餐。", point: "tominojoGion", transit: "步行約 15–20 分鐘" },
+          { time: "14:30", title: "MINA Kyoto 買齊 UNIQLO＋GU（目標 16:45 前逛完）", desc: "放完行李直衝 MINA Kyoto，一次逛完 UNIQLO、GU 買齊清單（19:00 關門）；放棄清水寺。特價 12/31 結束的品項優先買，記得帶護照退稅。提早逛完就先去五重塔。", point: "minaKyoto", transit: "步行過鴨川（四條大橋）經祇園前往東山，約 25 分鐘" },
+          { time: "17:15", title: "法觀寺・八坂之塔（五重塔）", desc: "傍晚藍調時刻在八坂通街上看五重塔拍照（寺內晚上不開放）。若 MINA 逛太晚（18:15 才結束）就跳過這站，直接去晚餐。", point: "yasakaPagoda", transit: "沿寧寧之道・下河原通步行約 15 分鐘往祇園" },
+          { time: "18:15", title: "花見小路散步 ➔ 富之上 祇園本店", desc: "沿花見小路與祇園白川慢慢走，欣賞傍晚點燈氛圍，19:00 前抵達富之上 祇園本店晚餐。", point: "hanamikoji", transit: "步行約 3 分鐘前往富之上 祇園本店" },
           { time: "19:00", title: "京都和牛壽喜燒 富之上 祇園本店（跨年晚餐 ✅）", desc: "已預約 19:00！於常盤町古都巷弄內一人一鍋享用頂級京都和牛壽喜燒／涮涮鍋暖胃。", point: "tominojoGion", transit: "餐後步行約 5–7 分鐘前往八坂神社" },
           { time: "21:00", title: "八坂神社「白朮祭」點火繩祈福 ➔ 返回飯店", desc: "吃完晚餐 21:00 後去八坂神社逛跨年攤位，領取吉兆繩（¥1,000）體驗白朮火祈福，感受跨年氛圍後於境內水桶熄滅火繩，早點回飯店休息迎接明日嵐山和服行程。", point: "yasakaShrine", transit: "步行至京阪「祇園四條站」搭往南 2 站至「七條站」→ 沿七條通西行 10–15 分鐘回飯店" }
         ]
