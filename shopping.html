@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f6f4ef" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="日本購物" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23b4332b'/><text x='90' y='112' font-size='84' text-anchor='middle' fill='%23fdfbf7' font-family='sans-serif' font-weight='bold'>買</text></svg>" />
+<title>日本購物清單｜京都＋名古屋</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#fdfbf7; --card:#fff; --ink:#2a2622; --muted:#6e675f;
+    --line:#e4ddd1; --accent:#b4332b; --accent-soft:#f9ebe9;
+    --accent2:#1f5f8b; --accent2-soft:#e9f2f8; --gold:#a67c2e; --gold-soft:#f7f1e3;
+    --green:#2e7d4f; --green-soft:#e7f3ec;
+    --shadow:0 4px 16px -4px rgba(42,38,34,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+  body{background-image:radial-gradient(rgba(180,51,43,.04) 1px,transparent 0),radial-gradient(rgba(31,95,139,.03) 1px,transparent 0);
+    background-size:28px 28px;background-position:0 0,14px 14px}
+  a{color:var(--accent2)}
+  header{position:sticky;top:0;z-index:40;background:rgba(253,251,247,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding-top:max(.6rem,env(safe-area-inset-top))}
+  .wrap{max-width:56rem;margin:0 auto;padding:0 .85rem}
+  .head-row{display:flex;align-items:center;gap:.6rem;padding-bottom:.45rem}
+  .back{flex-shrink:0;display:inline-flex;align-items:center;gap:.25rem;padding:.45rem .7rem;border-radius:.7rem;
+    background:var(--accent2);color:#fff;text-decoration:none;font-size:.8rem;font-weight:700}
+  h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.12rem;margin:0;line-height:1.3}
+  .sub{font-size:.72rem;color:var(--muted)}
+  .summary{display:flex;gap:.45rem;flex-wrap:wrap;padding-bottom:.55rem}
+  .stat{flex:1;min-width:6.2rem;background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.35rem .6rem}
+  .stat b{display:block;font-size:1rem;line-height:1.25}
+  .stat span{font-size:.68rem;color:var(--muted)}
+  .toolbar{padding:.7rem 0 .2rem}
+  .search{width:100%;padding:.7rem .9rem;border:1px solid #d4cbbd;border-radius:.85rem;background:var(--paper);
+    font-size:1rem;color:var(--ink)}
+  .search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,51,43,.15)}
+  .chips{display:flex;gap:.4rem;overflow-x:auto;padding:.55rem 0 .3rem;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    padding:.38rem .75rem;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.blue.on{background:var(--accent2);border-color:var(--accent2)}
+  main{padding-bottom:2rem}
+  h2.cat{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.05rem;margin:1.3rem 0 .6rem;
+    display:flex;align-items:center;gap:.5rem}
+  h2.cat::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2.cat small{font-family:inherit;color:var(--muted);font-size:.72rem;font-weight:400}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);
+    padding:.8rem;margin-bottom:.8rem}
+  .card.bought{border-color:rgba(46,125,79,.5);background:linear-gradient(0deg,var(--green-soft),var(--green-soft)) ,var(--card)}
+  .top{display:flex;gap:.8rem}
+  .thumb{width:96px;height:96px;flex-shrink:0;border-radius:.75rem;object-fit:cover;background:#f1ece2;border:1px solid var(--line)}
+  .meta{min-width:0;flex:1}
+  .badges{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.25rem}
+  .badge{font-size:.66rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;background:var(--accent2-soft);color:var(--accent2)}
+  .badge.first{background:var(--accent);color:#fff}
+  .badge.done{background:var(--green);color:#fff}
+  .title{font-weight:800;font-size:.98rem;line-height:1.4}
+  .jp{font-size:.82rem;color:var(--ink);background:var(--gold-soft);border:1px dashed #ddc99a;
+    border-radius:.55rem;padding:.3rem .55rem;margin-top:.4rem;word-break:break-all}
+  .jp button{float:right;border:none;background:none;color:var(--gold);font-size:.7rem;font-weight:700;cursor:pointer;padding:0 0 0 .4rem}
+  .facts{margin-top:.5rem;font-size:.82rem;display:grid;gap:.18rem}
+  .facts div{display:flex;gap:.45rem}
+  .facts dt{flex-shrink:0;width:4.6rem;color:var(--muted);font-weight:600}
+  .facts dd{margin:0;min-width:0;word-break:break-word}
+  .extra{margin-top:.45rem;font-size:.82rem;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    border-radius:.55rem;padding:.35rem .55rem}
+  details{margin-top:.45rem;font-size:.82rem}
+  summary{cursor:pointer;color:var(--accent2);font-weight:700;font-size:.8rem}
+  details p{margin:.35rem 0 0;color:#453f38}
+  .onsite{margin-top:.75rem;border-top:1px dashed var(--line);padding-top:.7rem}
+  .onsite h3{margin:0 0 .5rem;font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:stretch}
+  .field{display:flex;flex-direction:column;gap:.2rem}
+  .field label{font-size:.68rem;color:var(--muted);font-weight:700}
+  .field input,.field select{padding:.55rem .6rem;border:1px solid #d4cbbd;border-radius:.65rem;background:var(--paper);
+    font-size:1rem;color:var(--ink);min-height:2.6rem}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,51,43,.15)}
+  .price-field{flex:1.4;min-width:8rem}
+  .qty-field{width:5.2rem}
+  .store-field{flex:1;min-width:8rem}
+  .buy-btn{flex:1;min-width:7.5rem;align-self:flex-end;min-height:2.6rem;border-radius:.65rem;cursor:pointer;
+    border:2px solid var(--green);background:#fff;color:var(--green);font-weight:800;font-size:.92rem}
+  .buy-btn.on{background:var(--green);color:#fff}
+  .calc{margin-top:.5rem;font-size:.8rem;color:var(--muted);display:none}
+  .calc.show{display:block}
+  .calc b{color:var(--ink)}
+  .calc .cheaper{color:var(--green);font-weight:800}
+  .calc .pricier{color:var(--accent);font-weight:800}
+  .saved{font-size:.68rem;color:var(--green);font-weight:700;margin-left:.4rem;opacity:0;transition:opacity .2s}
+  .saved.show{opacity:1}
+  .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.4rem 0 .4rem}
+  .actions button,.actions label{flex:1;min-width:9rem;text-align:center;padding:.7rem .6rem;border-radius:.8rem;
+    border:1px solid var(--line);background:var(--card);font-weight:700;font-size:.85rem;cursor:pointer;color:var(--ink)}
+  .note{font-size:.76rem;color:var(--muted)}
+  .empty{text-align:center;color:var(--muted);padding:2.5rem 1rem}
+  #gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1rem}
+  #gate .box{background:var(--card);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);
+    max-width:22rem;width:100%;padding:1.4rem;text-align:center}
+  #gate a{display:inline-block;margin-top:.8rem;padding:.7rem 1.2rem;border-radius:.75rem;background:var(--accent);
+    color:#fff;text-decoration:none;font-weight:800}
+  .hidden{display:none!important}
+  footer{padding:0 0 max(1.6rem,env(safe-area-inset-bottom));text-align:center;font-size:.72rem;color:var(--muted)}
+  @media (max-width:420px){.thumb{width:80px;height:80px}.facts dt{width:4.1rem}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="hidden">
+  <div class="box">
+    <div style="font-size:2rem">🧳</div>
+    <h1 style="margin:.4rem 0">先解鎖旅手帳</h1>
+    <p class="note">購物清單跟行程頁共用同一個通行密碼。<br>先到行程頁輸入一次密碼，這台裝置之後就會自動記住。</p>
+    <a href="./index.html">前往行程頁解鎖</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <a class="back" href="./index.html">← 行程</a>
+      <div>
+        <h1>日本購物清單</h1>
+        <div class="sub">京都＋名古屋 12/31–1/5・現場價存在這台裝置，更新網頁不會消失</div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><b id="statBought">0 / 0</b><span>已買件數</span></div>
+      <div class="stat"><b id="statBoughtTotal">¥0</b><span>已買現場價合計</span></div>
+      <div class="stat"><b id="statFilledTotal">¥0</b><span>已填價合計（含未買）</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap toolbar">
+  <input id="search" class="search" type="search" placeholder="搜尋商品、品牌、地點（例：UNIQLO、LOFT、藥妝）" autocomplete="off" />
+  <div class="chips" id="statusChips"></div>
+  <div class="chips" id="catChips"></div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<div class="wrap">
+  <div class="actions">
+    <button id="exportBtn" type="button">匯出備份（JSON）</button>
+    <label for="importFile">匯入備份</label>
+    <input id="importFile" type="file" accept="application/json,.json" class="hidden" />
+    <button id="copyBtn" type="button">複製購買紀錄</button>
+  </div>
+  <p class="note">現場價、數量、已買狀態只存在這台裝置的瀏覽器，不會上傳。換手機或清除瀏覽器資料前，先匯出備份再匯入新裝置。出發前先開一次這頁，之後沒訊號也能看。</p>
+</div>
+
+<footer>資料來源：Notion「日本購物清單」・價格為出發前查價，現場以店頭標價為準</footer>
+
+<script src="./shopping-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* 與行程頁共用解鎖狀態：行程頁解鎖過，這裡直接放行 */
+  var AUTH_KEY = "kyoto_nagoya_trip_unlocked_v1";
+  try {
+    if (!localStorage.getItem(AUTH_KEY)) {
+      document.getElementById("gate").classList.remove("hidden");
+    }
+  } catch (e) {}
+
+  /* 現場紀錄：固定 key + 商品固定 id，repo 更新、商品改名/排序都不影響 */
+  var STORE_KEY = "kyoto-nagoya-shopping:v1";
+  var state = { version: 1, items: {} };
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.items) state = parsed;
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function rec(id) {
+    if (!state.items[id]) state.items[id] = { price:"", tax:"in", qty:1, bought:false, store:"", updatedAt:"" };
+    return state.items[id];
+  }
+  function yen(n){ return "¥" + Math.round(n).toLocaleString("ja-JP"); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  var items = window.SHOPPING_ITEMS || [];
+  var categories = [];
+  items.forEach(function(it){ if (categories.indexOf(it.category) < 0) categories.push(it.category); });
+
+  var filter = { status:"all", category:"all", q:"" };
+  var statusDefs = [
+    ["all","全部"], ["first","⭐ 12/31 先買"], ["unbought","未買"], ["bought","已買"], ["filled","已填現場價"]
+  ];
+
+  function renderChips(){
+    var sc = document.getElementById("statusChips");
+    sc.innerHTML = statusDefs.map(function(d){
+      return '<button type="button" class="chip blue'+(filter.status===d[0]?" on":"")+'" data-status="'+d[0]+'">'+d[1]+"</button>";
+    }).join("");
+    var cc = document.getElementById("catChips");
+    var cats = [["all","全部分類"]].concat(categories.map(function(c){return [c,c];}));
+    cc.innerHTML = cats.map(function(d){
+      return '<button type="button" class="chip'+(filter.category===d[0]?" on":"")+'" data-cat="'+esc(d[0])+'">'+esc(d[1])+"</button>";
+    }).join("");
+    sc.querySelectorAll("[data-status]").forEach(function(b){
+      b.addEventListener("click",function(){ filter.status=b.dataset.status; renderChips(); renderList(); });
+    });
+    cc.querySelectorAll("[data-cat]").forEach(function(b){
+      b.addEventListener("click",function(){ filter.category=b.dataset.cat; renderChips(); renderList(); });
+    });
+  }
+
+  function matches(it){
+    var r = rec(it.id);
+    if (filter.category !== "all" && it.category !== filter.category) return false;
+    if (filter.status === "first" && !it.firstBuy) return false;
+    if (filter.status === "unbought" && r.bought) return false;
+    if (filter.status === "bought" && !r.bought) return false;
+    if (filter.status === "filled" && !(Number(r.price) > 0)) return false;
+    if (filter.q) {
+      var hay = [it.title,it.brand,it.jp,it.location,it.category,it.note].join(" ").toLowerCase();
+      if (hay.indexOf(filter.q.toLowerCase()) < 0) return false;
+    }
+    return true;
+  }
+
+  function calcText(it, r){
+    var price = Number(r.price);
+    if (!(price > 0)) return "";
+    var qty = Math.max(1, Number(r.qty) || 1);
+    var parts = ["小計 <b>" + yen(price*qty) + "</b>（" + yen(price) + " × " + qty + (r.tax==="out" ? "，未稅標價" : "，含稅") + "）"];
+    if (it.estimate > 0) {
+      var diff = price - it.estimate;
+      if (diff < 0) parts.push('比查價 ' + yen(it.estimate) + ' <span class="cheaper">便宜 ' + yen(-diff) + "</span>");
+      else if (diff > 0) parts.push('比查價 ' + yen(it.estimate) + ' <span class="pricier">貴 ' + yen(diff) + "</span>");
+      else parts.push("與查價 " + yen(it.estimate) + " 相同");
+    }
+    return parts.join("・");
+  }
+
+  function cardHtml(it){
+    var r = rec(it.id);
+    var badges = '<span class="badge">'+esc(it.category)+"</span>";
+    if (it.brand) badges += '<span class="badge">'+esc(it.brand)+"</span>";
+    if (it.firstBuy) badges += '<span class="badge first">⭐ 12/31 先買</span>';
+    if (r.bought) badges += '<span class="badge done">已買</span>';
+    var facts = "";
+    facts += "<div><dt>查價</dt><dd>"+esc(it.priceText)+"</dd></div>";
+    if (it.taiwanPrice) facts += "<div><dt>台灣價格</dt><dd>"+esc(it.taiwanPrice)+"</dd></div>";
+    if (it.location) facts += "<div><dt>購買地點</dt><dd>"+esc(it.location)+"</dd></div>";
+    if (it.link) facts += '<div><dt>商品連結</dt><dd><a href="'+esc(it.link)+'" target="_blank" rel="noopener">開啟商品頁</a></dd></div>';
+    var extra = (it.extra||[]).map(function(x){ return '<div class="extra">'+esc(x)+"</div>"; }).join("");
+    var note = it.note ? "<details><summary>筆記</summary><p>"+esc(it.note)+"</p></details>" : "";
+    var calc = calcText(it,r);
+    return '<article class="card'+(r.bought?" bought":"")+'" data-id="'+it.id+'">'
+      + '<div class="top">'
+      +   (it.image ? '<img class="thumb" loading="lazy" alt="" src="'+it.image+'">' : "")
+      +   '<div class="meta"><div class="badges">'+badges+'</div>'
+      +   '<div class="title">'+esc(it.title)+"</div>"
+      +   (it.jp ? '<div class="jp"><button type="button" data-copy-jp>複製</button>'+esc(it.jp)+"</div>" : "")
+      +   "</div></div>"
+      + '<dl class="facts">'+facts+"</dl>" + extra + note
+      + '<div class="onsite"><h3>現場紀錄<span class="saved" data-saved>已存 ✓</span></h3>'
+      + '<div class="row">'
+      +   '<div class="field price-field"><label>現場價（¥）</label>'
+      +     '<input data-f="price" type="number" inputmode="numeric" min="0" step="1" placeholder="例：990" value="'+esc(r.price)+'"></div>'
+      +   '<div class="field"><label>稅別</label><select data-f="tax">'
+      +     '<option value="in"'+(r.tax!=="out"?" selected":"")+'>含稅</option>'
+      +     '<option value="out"'+(r.tax==="out"?" selected":"")+'>未稅</option></select></div>'
+      +   '<div class="field qty-field"><label>數量</label>'
+      +     '<input data-f="qty" type="number" inputmode="numeric" min="1" step="1" value="'+esc(r.qty||1)+'"></div>'
+      +   '<button type="button" class="buy-btn'+(r.bought?" on":"")+'" data-buy>'+(r.bought?"✓ 已買":"標記已買")+"</button>"
+      + "</div>"
+      + '<div class="row" style="margin-top:.5rem"><div class="field store-field"><label>在哪買／備註（選填）</label>'
+      +   '<input data-f="store" type="text" placeholder="例：MINA Kyoto UNIQLO" value="'+esc(r.store)+'"></div></div>'
+      + '<div class="calc'+(calc?" show":"")+'" data-calc>'+calc+"</div>"
+      + "</div></article>";
+  }
+
+  function renderList(){
+    var list = document.getElementById("list");
+    var shown = items.filter(matches);
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty">這個篩選下沒有商品<br>換個關鍵字或分類試試</div>';
+      return;
+    }
+    var html = "";
+    categories.forEach(function(cat){
+      var inCat = shown.filter(function(it){ return it.category===cat; });
+      if (!inCat.length) return;
+      var boughtN = inCat.filter(function(it){ return rec(it.id).bought; }).length;
+      html += '<h2 class="cat">'+esc(cat)+" <small>"+inCat.length+" 件・已買 "+boughtN+"</small></h2>";
+      html += inCat.map(cardHtml).join("");
+    });
+    list.innerHTML = html;
+    bindCards();
+  }
+
+  function updateSummary(){
+    var boughtN=0, boughtTotal=0, filledTotal=0;
+    items.forEach(function(it){
+      var r = rec(it.id), price = Number(r.price), qty = Math.max(1, Number(r.qty)||1);
+      if (r.bought) boughtN++;
+      if (price>0) {
+        filledTotal += price*qty;
+        if (r.bought) boughtTotal += price*qty;
+      }
+    });
+    document.getElementById("statBought").textContent = boughtN + " / " + items.length;
+    document.getElementById("statBoughtTotal").textContent = yen(boughtTotal);
+    document.getElementById("statFilledTotal").textContent = yen(filledTotal);
+  }
+
+  function bindCards(){
+    document.querySelectorAll(".card").forEach(function(card){
+      var id = card.dataset.id;
+      var it = items.filter(function(x){return x.id===id;})[0];
+      var savedTag = card.querySelector("[data-saved]");
+      var timer = null;
+      function touch(){
+        rec(id).updatedAt = new Date().toISOString();
+        save(); updateSummary();
+        var calcEl = card.querySelector("[data-calc]");
+        var t = calcText(it, rec(id));
+        calcEl.innerHTML = t; calcEl.classList.toggle("show", !!t);
+        savedTag.classList.add("show");
+        clearTimeout(timer); timer = setTimeout(function(){ savedTag.classList.remove("show"); }, 1400);
+      }
+      card.querySelectorAll("[data-f]").forEach(function(input){
+        input.addEventListener("input", function(){
+          var f = input.dataset.f;
+          rec(id)[f] = (f==="qty") ? (Number(input.value)||1) : input.value;
+          touch();
+        });
+        input.addEventListener("change", touch);
+      });
+      var buyBtn = card.querySelector("[data-buy]");
+      buyBtn.addEventListener("click", function(){
+        var r = rec(id); r.bought = !r.bought;
+        buyBtn.classList.toggle("on", r.bought);
+        buyBtn.textContent = r.bought ? "✓ 已買" : "標記已買";
+        card.classList.toggle("bought", r.bought);
+        touch();
+        if (filter.status==="bought" || filter.status==="unbought") renderList();
+      });
+      var copyBtn = card.querySelector("[data-copy-jp]");
+      if (copyBtn) copyBtn.addEventListener("click", function(){
+        var text = it.jp;
+        function done(){ copyBtn.textContent="已複製"; setTimeout(function(){copyBtn.textContent="複製";},1200); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function(){});
+        }
+      });
+    });
+  }
+
+  document.getElementById("search").addEventListener("input", function(e){
+    filter.q = e.target.value.trim(); renderList();
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var payload = { exportedAt:new Date().toISOString(), storeKey:STORE_KEY, state:state };
+    var blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "kyoto-nagoya-shopping-backup.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  document.getElementById("importFile").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(String(reader.result));
+        var incoming = (data && data.state && data.state.items) ? data.state
+                     : (data && data.items) ? data : null;
+        if (!incoming) { alert("這個檔案不是購物清單備份"); return; }
+        if (!confirm("匯入會覆蓋這台裝置目前的現場紀錄，確定嗎？")) return;
+        state = { version:1, items: incoming.items || {} };
+        save(); renderList(); updateSummary();
+        alert("匯入完成");
+      } catch (err) { alert("讀取備份失敗：" + err.message); }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var lines = ["日本購物紀錄（京都＋名古屋）"];
+    var total = 0;
+    items.forEach(function(it){
+      var r = rec(it.id), price = Number(r.price), qty = Math.max(1, Number(r.qty)||1);
+      if (!r.bought && !(price>0)) return;
+      var line = (r.bought?"✓ ":"・") + it.title;
+      if (price>0) { line += "｜" + yen(price) + " × " + qty + " = " + yen(price*qty) + (r.tax==="out"?"（未稅）":"（含稅）"); if (r.bought) total += price*qty; }
+      if (r.store) line += "｜" + r.store;
+      lines.push(line);
+    });
+    lines.push("已買合計：" + yen(total));
+    var text = lines.join("\n");
+    function done(){ alert("已複製購買紀錄"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ prompt("複製以下紀錄：", text); });
+    } else prompt("複製以下紀錄：", text);
+  });
+
+  renderChips();
+  renderList();
+  updateSummary();
+
+  /* 離線快取：出發前開一次，沒訊號也能看；有網路時優先抓新版 */
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("./shopping-sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
