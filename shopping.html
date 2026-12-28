@@ -26,28 +26,36 @@
   header{position:sticky;top:0;z-index:40;background:rgba(253,251,247,.96);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);padding-top:max(.6rem,env(safe-area-inset-top))}
   .wrap{max-width:56rem;margin:0 auto;padding:0 .85rem}
-  .head-row{display:flex;align-items:center;gap:.6rem;padding-bottom:.45rem}
+  .head-row{display:flex;align-items:center;gap:.6rem;padding-bottom:.35rem}
+  .mini{margin-left:auto;text-align:right;flex-shrink:0;line-height:1.25}
+  .mini b{display:block;font-size:.85rem;color:var(--accent)}
+  .mini span{font-size:.66rem;color:var(--muted)}
   .back{flex-shrink:0;display:inline-flex;align-items:center;gap:.25rem;padding:.45rem .7rem;border-radius:.7rem;
     background:var(--accent2);color:#fff;text-decoration:none;font-size:.8rem;font-weight:700}
   h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.12rem;margin:0;line-height:1.3}
   .sub{font-size:.72rem;color:var(--muted)}
-  .summary{display:flex;gap:.45rem;flex-wrap:wrap;padding-bottom:.55rem}
+  .summary{display:flex;gap:.45rem;flex-wrap:wrap;padding:.7rem 0 0}
   .stat{flex:1;min-width:6.2rem;background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.35rem .6rem}
   .stat b{display:block;font-size:1rem;line-height:1.25}
   .stat span{font-size:.68rem;color:var(--muted)}
-  .toolbar{padding:.7rem 0 .2rem}
-  .search{width:100%;padding:.7rem .9rem;border:1px solid #d4cbbd;border-radius:.85rem;background:var(--paper);
+  .toolbar{padding:.05rem 0 .5rem}
+  .search-wrap{position:relative}
+  .search{width:100%;padding:.58rem 2.4rem .58rem .9rem;border:1px solid #d4cbbd;border-radius:.85rem;background:var(--paper);
     font-size:1rem;color:var(--ink)}
+  .search-clear{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);width:1.9rem;height:1.9rem;
+    border:none;border-radius:50%;background:#ece5d8;color:var(--muted);font-size:1rem;cursor:pointer;display:none}
+  .search-clear.show{display:block}
   .search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,51,43,.15)}
-  .chips{display:flex;gap:.4rem;overflow-x:auto;padding:.55rem 0 .3rem;scrollbar-width:none}
+  .chips{display:flex;gap:.4rem;overflow-x:auto;padding:.42rem 0 .05rem;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
-    padding:.38rem .75rem;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer}
+    padding:.3rem .68rem;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
   .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
   .chip.blue.on{background:var(--accent2);border-color:var(--accent2)}
   main{padding-bottom:2rem}
-  h2.cat{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.05rem;margin:1.3rem 0 .6rem;
-    display:flex;align-items:center;gap:.5rem}
+  h2.cat{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.05rem;margin:1.1rem 0 .6rem;
+    display:flex;align-items:center;gap:.5rem;position:sticky;top:var(--sticky-h,190px);z-index:30;
+    background:rgba(246,244,239,.96);padding:.45rem 0 .35rem}
   h2.cat::after{content:"";flex:1;height:1px;background:var(--line)}
   h2.cat small{font-family:inherit;color:var(--muted);font-size:.72rem;font-weight:400}
   .card{background:var(--card);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);
@@ -106,6 +114,12 @@
     color:#fff;text-decoration:none;font-weight:800}
   .hidden{display:none!important}
   footer{padding:0 0 max(1.6rem,env(safe-area-inset-bottom));text-align:center;font-size:.72rem;color:var(--muted)}
+  .result-line{font-size:.76rem;color:var(--muted);padding:.55rem 0 0}
+  #toTop{position:fixed;right:1rem;bottom:max(1.1rem,env(safe-area-inset-bottom));z-index:45;width:2.9rem;height:2.9rem;
+    border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--accent);
+    font-size:1.15rem;font-weight:800;box-shadow:0 6px 18px rgba(42,38,34,.18);cursor:pointer;
+    opacity:0;pointer-events:none;transition:opacity .2s}
+  #toTop.show{opacity:1;pointer-events:auto}
   @media (max-width:420px){.thumb{width:80px;height:80px}.facts dt{width:4.1rem}}
 </style>
 </head>
@@ -120,27 +134,34 @@
   </div>
 </div>
 
-<header>
+<header id="stickyHead">
   <div class="wrap">
     <div class="head-row">
       <a class="back" href="./index.html">← 行程</a>
       <div>
         <h1>日本購物清單</h1>
-        <div class="sub">京都＋名古屋 12/31–1/5・現場價存在這台裝置，更新網頁不會消失</div>
+        <div class="sub">京都＋名古屋 12/31–1/5</div>
       </div>
+      <div class="mini"><b id="miniBought">已買 0 / 0</b><span id="miniTotal">¥0</span></div>
     </div>
-    <div class="summary">
-      <div class="stat"><b id="statBought">0 / 0</b><span>已買件數</span></div>
-      <div class="stat"><b id="statBoughtTotal">¥0</b><span>已買現場價合計</span></div>
-      <div class="stat"><b id="statFilledTotal">¥0</b><span>已填價合計（含未買）</span></div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input id="search" class="search" type="search" placeholder="搜尋商品、品牌、地點（例：UNIQLO、LOFT、藥妝）" autocomplete="off" />
+        <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋">×</button>
+      </div>
+      <div class="chips" id="statusChips"></div>
+      <div class="chips" id="catChips"></div>
     </div>
   </div>
 </header>
 
-<div class="wrap toolbar">
-  <input id="search" class="search" type="search" placeholder="搜尋商品、品牌、地點（例：UNIQLO、LOFT、藥妝）" autocomplete="off" />
-  <div class="chips" id="statusChips"></div>
-  <div class="chips" id="catChips"></div>
+<div class="wrap">
+  <div class="summary">
+    <div class="stat"><b id="statBought">0 / 0</b><span>已買件數</span></div>
+    <div class="stat"><b id="statBoughtTotal">¥0</b><span>已買現場價合計</span></div>
+    <div class="stat"><b id="statFilledTotal">¥0</b><span>已填價合計（含未買）</span></div>
+  </div>
+  <div class="result-line" id="resultLine"></div>
 </div>
 
 <main class="wrap" id="list"></main>
@@ -156,6 +177,7 @@
 </div>
 
 <footer>資料來源：Notion「日本購物清單」・價格為出發前查價，現場以店頭標價為準</footer>
+<button id="toTop" type="button" aria-label="回到頂部">↑</button>
 
 <script src="./shopping-data.js"></script>
 <script>
@@ -211,10 +233,10 @@
       return '<button type="button" class="chip'+(filter.category===d[0]?" on":"")+'" data-cat="'+esc(d[0])+'">'+esc(d[1])+"</button>";
     }).join("");
     sc.querySelectorAll("[data-status]").forEach(function(b){
-      b.addEventListener("click",function(){ filter.status=b.dataset.status; renderChips(); renderList(); });
+      b.addEventListener("click",function(){ filter.status=b.dataset.status; renderChips(); renderList(); scrollTop(); });
     });
     cc.querySelectorAll("[data-cat]").forEach(function(b){
-      b.addEventListener("click",function(){ filter.category=b.dataset.cat; renderChips(); renderList(); });
+      b.addEventListener("click",function(){ filter.category=b.dataset.cat; renderChips(); renderList(); scrollTop(); });
     });
   }
 
@@ -285,9 +307,13 @@
       + "</div></article>";
   }
 
+  function scrollTop(){ try { window.scrollTo({top:0,behavior:"smooth"}); } catch(e){} }
+
   function renderList(){
     var list = document.getElementById("list");
     var shown = items.filter(matches);
+    document.getElementById("resultLine").textContent =
+      "顯示 " + shown.length + " / " + items.length + " 件";
     if (!shown.length) {
       list.innerHTML = '<div class="empty">這個篩選下沒有商品<br>換個關鍵字或分類試試</div>';
       return;
@@ -317,6 +343,8 @@
     document.getElementById("statBought").textContent = boughtN + " / " + items.length;
     document.getElementById("statBoughtTotal").textContent = yen(boughtTotal);
     document.getElementById("statFilledTotal").textContent = yen(filledTotal);
+    document.getElementById("miniBought").textContent = "已買 " + boughtN + " / " + items.length;
+    document.getElementById("miniTotal").textContent = yen(boughtTotal);
   }
 
   function bindCards(){
@@ -362,9 +390,31 @@
     });
   }
 
-  document.getElementById("search").addEventListener("input", function(e){
-    filter.q = e.target.value.trim(); renderList();
+  var searchInput = document.getElementById("search");
+  var searchClear = document.getElementById("searchClear");
+  searchInput.addEventListener("input", function(e){
+    filter.q = e.target.value.trim();
+    searchClear.classList.toggle("show", !!e.target.value);
+    renderList();
   });
+  searchClear.addEventListener("click", function(){
+    searchInput.value = ""; filter.q = "";
+    searchClear.classList.remove("show");
+    renderList(); searchInput.focus();
+  });
+
+  /* 分類標題黏在搜尋列下方：量測固定區高度 */
+  function setStickyH(){
+    var h = document.getElementById("stickyHead");
+    if (h) document.documentElement.style.setProperty("--sticky-h", h.offsetHeight + "px");
+  }
+  window.addEventListener("resize", setStickyH);
+
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function(){
+    toTop.classList.toggle("show", window.scrollY > 700);
+  }, {passive:true});
+  toTop.addEventListener("click", scrollTop);
 
   document.getElementById("exportBtn").addEventListener("click", function(){
     var payload = { exportedAt:new Date().toISOString(), storeKey:STORE_KEY, state:state };
@@ -418,6 +468,7 @@
   renderChips();
   renderList();
   updateSummary();
+  setStickyH();
 
   /* 離線快取：出發前開一次，沒訊號也能看；有網路時優先抓新版 */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
