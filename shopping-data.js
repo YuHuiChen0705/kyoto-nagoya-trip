@@ -487,7 +487,6 @@ window.SHOPPING_ITEMS = [
   "link": "https://www.uniqlo.com/jp/ja/products/E479790-000/00",
   "note": "圖上標的 $1290 是日本年末特價 ¥1,290 日幣；表面帶有針織質感、內裡是柔軟刷毛（Fleece），不刺膚且可直接機洗，S 號男女適穿版型對妳 154cm 穿起來會是微寬鬆舒適感，冷天疊穿在背心或大衣裡面非常保暖。",
   "extra": [
-   "❌ 12/31 查：京都缺貨（MINA／AEON 兩邊無貨）",
    "姐姐要的"
   ],
   "firstBuy": false,
@@ -506,6 +505,7 @@ window.SHOPPING_ITEMS = [
   "link": "https://www.uniqlo.com/jp/ja/products/E486763-000/00",
   "note": "採用柔軟不刺癢的 Souffle Yarn 舒膚紗針織材質，拇指開孔的露指臂套設計，在京都與名古屋低溫戶外走動時既能幫手腕與手背保暖，滑手機、拿相機拍照又不用一直穿脫手套。",
   "extra": [
+   "❌ 12/31 查：京都缺貨（MINA／AEON 兩邊無貨）",
    "姐姐要的"
   ],
   "firstBuy": false,
